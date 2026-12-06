@@ -1,3 +1,20 @@
+# "Token Fixed" AtticRadar
+
+The original AtticRadar website does not work. Its Mapbox token is not valid. The token can be expired.
+
+This version is the same app. It uses a new token.
+
+## Removed
+
+- Map themes. The themes are private. A different token cannot get them.
+
+## Links
+
+- This version: https://atticradar.vercel.app
+- Original AtticRadar: https://atticradar.steepatticstairs.net/
+
+---
+
 # AtticRadar
 
 A clean, simple, but powerful weather toolkit for the web browser. Includes NEXRAD parsing and plotting, doppler velocity dealiasing, weather alerts, real time lightning data, METAR station data, and much more.
