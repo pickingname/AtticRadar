@@ -169,14 +169,19 @@ function load() {
 }
 
 function _load_map() {
-    const map = require('../map/map');
-    if (map.loaded()) {
-        load();
-    } else {
-        map.on('load', function() {
-            load();
+    require('../map/map')
+        .then((map) => {
+            if (map.loaded()) {
+                load();
+            } else {
+                map.on('load', function() {
+                    load();
+                });
+            }
         })
-    }
+        .catch((error) => {
+            console.error('Failed to initialize the map:', error);
+        });
 }
 
 if (document.readyState == 'complete' || document.readyState == 'interactive') {

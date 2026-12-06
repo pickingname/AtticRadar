@@ -1,40 +1,59 @@
-mapboxgl.accessToken = 'pk.eyJ1Ijoiam9obnNtaXRoMTkyODI3MyIsImEiOiJjbW9zMTYyYWwwMWZsMnNvamIyZTg3aGptIn0.8jX8fi1LPzUeG7E467UI6A';
+const mapReady = fetch("./.env")
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`Unable to load .env (${response.status})`);
+    }
+    return response.text();
+  })
+  .then((envContents) => {
+    const tokenLine = envContents
+      .split(/\r?\n/)
+      .find((line) => line.trim().startsWith("mapboxToken="));
+    const token = tokenLine
+      ? tokenLine.split("=").slice(1).join("=").trim().replace(/^["']|["']$/g, "")
+      : "";
+
+    if (!token) {
+      throw new Error("Set mapboxToken in the .env file before starting the app.");
+    }
+
+    mapboxgl.accessToken = token;
 const map = new mapboxgl.Map({
-    container: 'map',
-    style: 'mapbox://styles/johnsmith1928273/cmos18ept003q01qm0cz5andp',
-    zoom: 3, // 2
-    center: [-98.5606744, 36.8281576], // [111.83024360762363, 27.174263144019363]
-    maxZoom: 20,
-    preserveDrawingBuffer: true,
-    // bearingSnap: 360,
-    maxPitch: 0,
+  container: "map",
+  style: "mapbox://styles/carbondesignsystem/ck7c89g8708gy1imlz9g5o6h9",
+  zoom: 3, // 2
+  center: [-98.5606744, 36.8281576], // [111.83024360762363, 27.174263144019363]
+  maxZoom: 20,
+  preserveDrawingBuffer: true,
+  // bearingSnap: 360,
+  maxPitch: 0,
 
-    fadeDuration: 0,
+  fadeDuration: 0,
 
-    attributionControl: false,
-    //renderWorldCopies: false,
-    //maxPitch: 75,
-    //zoom: 6,
-    //center: [-66.0190363102349, 18.15295560177013],
-    projection: 'mercator',
-    //fadeDuration: 0,
+  attributionControl: false,
+  //renderWorldCopies: false,
+  //maxPitch: 75,
+  //zoom: 6,
+  //center: [-66.0190363102349, 18.15295560177013],
+  projection: "mercator",
+  //fadeDuration: 0,
 });
 
-const ut = require('../utils');
-ut.setMapMargin('bottom', $('#mapFooter').height(), map);
-ut.setMapMargin('top', $('#radarHeader').height(), map);
+const ut = require("../utils");
+ut.setMapMargin("bottom", $("#mapFooter").height(), map);
+ut.setMapMargin("top", $("#radarHeader").height(), map);
 
-if (require('../misc/detect_mobile_browser')) {
-    const div = document.createElement('div');
-    div.className = 'mapFooter';
-    $(div).css('z-index', $('#mapFooter').css('z-index') - 1);
-    document.body.appendChild(div);
+if (require("../misc/detect_mobile_browser")) {
+  const div = document.createElement("div");
+  div.className = "mapFooter";
+  $(div).css("z-index", $("#mapFooter").css("z-index") - 1);
+  document.body.appendChild(div);
 
-    $('#mapFooter').css('bottom', '5%');
-    const offset = $(window).height() * (5 / 100);
-    ut.setMapMargin('bottom', offset + $('#mapFooter').height(), map);
+  $("#mapFooter").css("bottom", "5%");
+  const offset = $(window).height() * (5 / 100);
+  ut.setMapMargin("bottom", offset + $("#mapFooter").height(), map);
 
-    $('.mapFooter').css('justify-content', 'space-evenly');
+  $(".mapFooter").css("justify-content", "space-evenly");
 }
 
 // MOBILE - disable map rotation using touch rotation gesture
@@ -44,11 +63,11 @@ map.dragRotate.disable();
 // DESKTOP - disable map rotation using the keyboard
 map.keyboard.disableRotation();
 // prevent the context menu from opening when right clicking on the map
-$('#map').on('contextmenu', function(e) {
-    if ($(e.target).hasClass('mapboxgl-canvas')) {
-        e.preventDefault();
-    }
-})
+$("#map").on("contextmenu", function (e) {
+  if ($(e.target).hasClass("mapboxgl-canvas")) {
+    e.preventDefault();
+  }
+});
 
 // map.on('zoomstart', function() {
 //     if ($('#dataDiv').data('stationMarkersVisible') || $('#dataDiv').data('metarsActive')) {
@@ -100,8 +119,12 @@ $('#map').on('contextmenu', function(e) {
 
 // https://github.com/mapbox/mapbox-gl-js/issues/3265#issuecomment-660400481
 setTimeout(() => map.resize(), 0);
-window.onresize = () => { map.resize() }
-window.onclick = () => { map.resize() }
+window.onresize = () => {
+  map.resize();
+};
+window.onclick = () => {
+  map.resize();
+};
 
 // const getMouseColor = require('../misc/colorPicker');
 // map.on("mousemove", e => getMouseColor(e, map));
@@ -205,3 +228,11 @@ document.getElementById("texturecolorbar").height = 0;
 // $('.optionsBoxControl').trigger('click');
 
 module.exports = map;
+    return map;
+  });
+
+mapReady.then((map) => {
+  module.exports = map;
+});
+
+module.exports = mapReady;
