@@ -2,3 +2,4 @@ node_modules
 .DS_Store
 AtticRadar*/
 .env
+app/core/map/mapbox-token.generated.js

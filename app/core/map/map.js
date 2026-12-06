@@ -1,23 +1,5 @@
-const mapReady = fetch("./.env")
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error(`Unable to load .env (${response.status})`);
-    }
-    return response.text();
-  })
-  .then((envContents) => {
-    const tokenLine = envContents
-      .split(/\r?\n/)
-      .find((line) => line.trim().startsWith("mapboxToken="));
-    const token = tokenLine
-      ? tokenLine.split("=").slice(1).join("=").trim().replace(/^["']|["']$/g, "")
-      : "";
-
-    if (!token) {
-      throw new Error("Set mapboxToken in the .env file before starting the app.");
-    }
-
-    mapboxgl.accessToken = token;
+const mapboxToken = require("./mapbox-token.generated");
+mapboxgl.accessToken = mapboxToken;
 const map = new mapboxgl.Map({
   container: "map",
   style: "mapbox://styles/carbondesignsystem/ck7c89g8708gy1imlz9g5o6h9",
@@ -228,11 +210,3 @@ document.getElementById("texturecolorbar").height = 0;
 // $('.optionsBoxControl').trigger('click');
 
 module.exports = map;
-    return map;
-  });
-
-mapReady.then((map) => {
-  module.exports = map;
-});
-
-module.exports = mapReady;
